@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dksiuc5lvdqnq"]
+
+[ext_resource type="PackedScene" uid="uid://c5f7bqnqoseyy" path="res://scenes/player.tscn" id="1_o03py"]
+[ext_resource type="Texture2D" uid="uid://cakfusifyyuw7" path="res://sprites/farm test.png" id="2_kjpqf"]
+
+[node name="farm" type="Node2D"]
+
+[node name="player" parent="." instance=ExtResource("1_o03py")]
+z_index = 16
+position = Vector2(287, 120)
+
+[node name="FarmTest" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(320, 180)
+texture = ExtResource("2_kjpqf")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+zoom = Vector2(1.8, 1.8)
