@@ -14,12 +14,12 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction.x * SPEED * delta
 		velocity.y = direction.y * SPEED * delta
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.y = move_toward(velocity.y, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, SPEED * delta)
+		velocity.y = move_toward(velocity.y, 0, SPEED * delta)
 	
 	# animations
 	# left/downleft
-	if velocity.x < 0 && !velocity.y < 0:
+	if velocity.x < 0 && velocity.y >= 0:
 		body.play("left")
 		last_direction = Vector2(-1, 0)
 		ears.play("ears_left")
@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 		ears.play("ears_upleft")
 		
 	# right/downright
-	elif velocity.x > 0 && !velocity.y < 0:
+	elif velocity.x > 0 && velocity.y >= 0:
 		body.play("right")
 		last_direction = Vector2(1, 0)
 		ears.play("ears_right")
@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		last_direction.y = -1
 		
 	# stop
-	elif velocity.x == 0:
+	elif velocity == Vector2.ZERO:
 		body.stop()
 		if last_direction == Vector2(-1, 0):
 			body.play("left_idle")
@@ -75,15 +75,5 @@ func _physics_process(delta: float) -> void:
 			body.play("upright_idle")
 			ears.queue("ears_upright_idle")
 		
-	
-	if body.is_playing() == false:
-		if last_direction == Vector2(-1, 0):
-			body.play("left_idle")
-		elif last_direction == Vector2(1, 0):
-			body.play("right_idle")
-		elif last_direction == Vector2(-1, -1):
-			body.play("upleft_idle")
-		elif last_direction == Vector2(1, -1):
-			body.play("upright_idle")
 
 	move_and_slide()
